@@ -1,6 +1,5 @@
 <template>
   <div class="landing-page">
-    <!-- Navigation -->
     <nav class="landing-nav">
       <div class="container">
         <div class="nav-content">
@@ -16,7 +15,6 @@
       </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
       <div class="container">
         <div class="hero-content">
@@ -38,12 +36,8 @@
       </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features">
       <div class="container">
-        <!-- <div class="section-header">
-          <h2>Everything You Need</h2>
-        </div> -->
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon">
@@ -91,7 +85,6 @@
       </div>
     </section>
 
-    <!-- How It Works Section -->
     <section class="how-it-works">
       <div class="container">
         <div class="section-header">
@@ -117,7 +110,6 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
     <section class="faq">
       <div class="container">
         <div class="section-header">
@@ -160,7 +152,6 @@
       </div>
     </section>
 
-    <!-- Final CTA Section -->
     <section class="final-cta">
       <div class="container">
         <div class="cta-content">
@@ -171,7 +162,6 @@
       </div>
     </section>
 
-    <!-- Footer -->
     <footer class="landing-footer">
       <div class="container">
         <div class="footer-content">

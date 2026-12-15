@@ -19,7 +19,6 @@ const goToSignUp = () => {
 
 <template>
   <div class="not-found-page">
-    <!-- Navigation -->
     <nav class="landing-nav">
       <div class="container">
         <div class="nav-content">
@@ -35,7 +34,6 @@ const goToSignUp = () => {
       </div>
     </nav>
 
-    <!-- 404 Content -->
     <section class="error-section">
       <div class="container">
         <div class="error-content">
@@ -59,7 +57,6 @@ const goToSignUp = () => {
       </div>
     </section>
 
-    <!-- Footer -->
     <footer class="landing-footer">
       <div class="container">
         <div class="footer-content">
