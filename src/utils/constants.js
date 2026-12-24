@@ -14,7 +14,7 @@ export const currencyLanguages = {
   USD: "en-US",
   AUD: "en-AU",
   GBP: "en-GB",
-  NIS: "he-IL",
+  ILS: "he-IL",
   CAD: "en-CA",
   EUR: "fr-FR", // France used as European proxy
   MXN: "es-MX",
