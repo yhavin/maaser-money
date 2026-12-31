@@ -27,8 +27,8 @@
             <li><a href="#layout">Layout</a></li>
             <li><a href="#add-transactions">Add transactions</a></li>
             <li><a href="#maaser-balance">Ma’aser balance</a></li>
-            <li><a href=#transactions-table>Transactions table</a></li>
-            <li><a href=#schedules-table>Schedules table</a></li>
+            <li><a href="#transactions-table">Transactions table</a></li>
+            <li><a href="#schedules-table">Schedules table</a></li>
             <li><a href="#support">Support</a></li>
           </ul>
         </div>
@@ -55,13 +55,14 @@
         <section id="add-transactions">
           <h2>Add transactions</h2>
           <p>Use the plus button in the top right corner of the app to add a transaction. Choose either income, deduction, or donation.</p>
+          <p><i>At this time, there is no support to choose or edit the date of a transaction; it is stored with the current date and time you created it.</i></p>
           <h4>Add income</h4>
           <p>Every income needs a description and an amount. If the income is in a different currency, tick the <b>Convert currency</b> checkbox and choose from the available currencies. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
           <p>Next, choose the percentage of this income that you want to add to your ma’aser balance. By default, this is 10%, but some people prefer to give higher amounts, such as chomesh (20%). You can also enter percentages like 12.5% or 15.75% if you like.</p>
           <p>If you're done, press Save to add the income. You will now see your Balance section updated and you can find the income in the income section of the Transactions table.</p>
           <h6>Recurring income</h6>
           <p>If you would like this income to be automatically added on a recurring basis (e.g., your salary), tick the <b>Recurring</b> checkbox. Then enter a name for the recurring schedule (this can be the same as the income description) and choose the frequency, either every day, every week, every two weeks, or every month. If you choose every week or every two weeks, you will need to select a day of the week. If you choose every month, you will need to select a day of the month. Finally, choose a date for the schedule to repeat until, or leave it blank to repeat forever.</p> 
-          <p><i>Remember that every two weeks is not the same as bi-monthly. Every two weeks happens 26 times per year and bi-monthly happens 24 times per year. (If you need a bi-monthly option, please send an email using the link at the bottom of this page.)</i></p>
+          <p><i>Remember that every two weeks is not the same as twice a month. Every two weeks happens 26 times per year and twice a month happens 24 times per year. (If you need an option for twice a month, please send an email using the link at the bottom of this page.)</i></p>
           <h4>Add deductions</h4>
           <p>Deductions are things like business expenses that lower how much income you need to pay ma’aser on.</p>
           <p>Every deduction needs a description and an amount. If the deduction is in a different currency, tick the <b>Convert currency</b> checkbox and choose from the available currencies. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
@@ -84,20 +85,20 @@
 
         <section id="transactions-table">
           <h2>Transactions table</h2>
-          <p>Next is the <b>Transactions</b> table, where you can browse all your income, deductions, and donations. You can search each list by description, and clicking on an individual item will show a detailed popup, where you can also delete the item. Editing items isn't supported at this time; please delete and re-create.</p>
+          <p>The <b>Transactions</b> table is where you can browse all your income, deductions, and donations. You can search each list by description, and clicking on an individual item will show a detailed popup, where you can also delete the item. Editing items isn't supported at this time; please delete and re-create.</p>
           <p>In each of the income, deductions, and donation lists, there is an <b>Export</b> button, which downloads a CSV file. This is useful for making your own calculations, such as summing things up per year or adding up tax deductible donations. Ma’aser Money's philosophy is to keep things simple, so many of these kinds of calculations are left up to you and your Excel skills.</p>
         </section>
 
         <section id="schedules-table">
           <h2>Schedules table</h2>
-          <p>The <b>Schedules</b> table will appear once you have entered your first recurring item. It displays a list of your schedules and you can click on any for a detailed popup, where you can also delete the schedule. Deleting a schedule does not delete its items. Editing schedules isn't supported at this time; please delete and re-create.</p>
+          <p>The <b>Schedules</b> table will appear when you have an active recurring schedule. It displays a list of your schedules and you can click on any for a detailed popup, where you can also delete the schedule. Deleting a schedule does not delete its items. Editing schedules isn't supported at this time; please delete and re-create.</p>
           <p>The amount column of each schedule displays the item's actual currency, not your base currency. This is because the currency conversion will occur when the recurring item gets created in the future. The schedule's detailed popup shows an estimate of the conversion into your base currency as of today.</p>
         </section>
 
         <section id="support">
           <h2>Support</h2>
           <p>Please send an email using the link at the bottom of this page for bug reports, questions, and feature requests. I'm usually pretty responsive (24-48 hours) during the week.</p>
-          <p>If you'd like to contribute towards the running costs of Ma’aser Money, I would greatly appreciate it! You can do so using the link at the bottom of the page.</p>
+          <p>If you'd like to contribute towards the running costs of Ma’aser Money, I would greatly appreciate it! You can do so using the link at the bottom of this page.</p>
         </section>
 
       </div>
