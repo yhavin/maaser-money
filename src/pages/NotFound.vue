@@ -15,10 +15,6 @@ const goToLogin = () => {
 const goToSignUp = () => {
   router.push('/signup')
 }
-
-const goToGuide = () => {
-  router.push('/guide')
-}
 </script>
 
 <template>
@@ -31,7 +27,7 @@ const goToGuide = () => {
             <span class="brand-name">Ma’aser Money</span>
           </div>
           <div class="nav-buttons grid">
-            <button @click="goToGuide" class="nav-btn tertiary">Guide</button>
+            <router-link to="/guide" class="nav-btn tertiary" role="button">Guide</router-link>
             <button @click="goToLogin" class="nav-btn secondary">Log in</button>
             <button @click="goToSignUp" class="nav-btn primary">Sign up</button>
           </div>
@@ -128,11 +124,11 @@ const goToGuide = () => {
   flex-shrink: 0;
   gap: 0.5rem;
   align-items: center;
-  height: 70%;
 }
 
 .nav-btn {
   border: none;
+  margin: 0;
   padding: 0.75rem 1.5rem;
   border-radius: 0.375rem;
   font-weight: 500;

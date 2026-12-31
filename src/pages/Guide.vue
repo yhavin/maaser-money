@@ -210,11 +210,11 @@ const goToGuide = () => {
   flex-shrink: 0;
   gap: 0.5rem;
   align-items: center;
-  height: 70%;
 }
 
 .nav-btn {
   border: none;
+  margin: 0;
   padding: 0.75rem 1.5rem;
   border-radius: 0.375rem;
   font-weight: 500;
