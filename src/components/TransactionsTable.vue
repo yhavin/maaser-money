@@ -150,6 +150,7 @@
       <table>
         <tr v-if="filteredDeductions.length > 0" class="hover-underline" v-for="deduction in filteredDeductions" :key="deduction.id" @click="emitOpenDeductionModal(deduction)">
           <td class="wrap-anywhere">{{ deduction.description }}</td>
+          <td class="recurring-symbol"><ArrowPathRoundedSquareIcon v-if="deduction.recurring" class="recurring-icon" /></td>
           <td class="number-align">{{ deduction.date.toDate().toLocaleDateString("default", { day: "numeric", month: "short", year: "numeric" }) }}</td>
           <td class="number-align">{{ deduction.amount.toLocaleString(userLanguage, { style: "currency", currency: userCurrency }) }}</td>
         </tr>

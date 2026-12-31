@@ -1,5 +1,5 @@
 <script setup>
-  import { ReceiptPercentIcon } from "@heroicons/vue/24/outline"
+  import { ArrowPathRoundedSquareIcon, ReceiptPercentIcon } from "@heroicons/vue/24/outline"
 
   const props = defineProps({
     userLanguage: String,
@@ -47,6 +47,10 @@
           <th>Ma’aser deducted</th>
           <td>{{ (selectedDeduction.amount * selectedDeduction.percent).toLocaleString(userLanguage, { style: "currency", currency: userCurrency }) }}</td>
         </tr>
+        <tr v-if="selectedDeduction.recurring">
+          <th class="icon-inline">Schedule <ArrowPathRoundedSquareIcon class="recurring-icon" /></th>
+          <td>{{ selectedDeduction.scheduleName || "No name" }}</td>
+        </tr>
       </table>
       <small v-if=selectedDeduction.conversion>Converted from {{ selectedDeduction.baseAmount.toLocaleString(userLanguage, { style: "currency", currency: selectedDeduction.baseCurrency}) }}</small>
       <footer>
@@ -70,5 +74,27 @@
     flex-shrink: 0;
     position: relative;
     top: -3px;
+  }
+
+  .icon-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .recurring-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .recurring-icon {
+      width: 1rem;
+      height: 1rem;
+    }
   }
 </style>

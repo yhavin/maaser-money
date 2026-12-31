@@ -207,8 +207,8 @@
   }
 
   // Deductions
-  const defaultDeduction = { description: "", amount: null, date: null, percent: "10%", currency: null, conversion: false, baseCurrency: null, baseAmount: null, uid: null }
-  const newDeduction = ref({ description: "", amount: null, date: null, percent: "10%", currency: null, conversion: false, baseCurrency: null, baseAmount: null, uid: null })
+  const defaultDeduction = { description: "", amount: null, date: null, percent: "10%", currency: null, conversion: false, baseCurrency: null, baseAmount: null, recurring: false, scheduleId: null, uid: null }
+  const newDeduction = ref({ description: "", amount: null, date: null, percent: "10%", currency: null, conversion: false, baseCurrency: null, baseAmount: null, recurring: false, scheduleId: null, uid: null })
   
   const deductionOpen = ref(false)
 
@@ -220,13 +220,19 @@
   const setDeductionClosed = () => {
     deductionOpen.value = false
     newDeduction.value = { ...defaultDeduction }
+    newSchedule.value = { ...defaultSchedule }
     invalidDeductionDescription.value = null
     invalidDeductionAmount.value = null
     invalidDeductionPercent.value = null
+    invalidScheduleName.value = null
+    invalidScheduleFrequency.value = null
+    invalidScheduleDay.value = null
   }
 
 
   const handleSubmitDeduction = async () => {
+    if (newDeduction.value.recurring && !validateSchedule()) return
+
     let amount
     if (newDeduction.value.conversion) {
       amount = await convertCurrency(newDeduction.value.amount, newDeduction.value.baseCurrency, userCurrency.value)
@@ -242,19 +248,31 @@
       conversion: newDeduction.value.conversion,
       baseCurrency: newDeduction.value.conversion ? newDeduction.value.baseCurrency : userCurrency.value,
       baseAmount: newDeduction.value.amount,
+      recurring: newDeduction.value.recurring,
+      frequency: null,
+      scheduleId: null,
       uid: userId
     }
     if (validateDeduction(deduction)) {
       isLoadingButton.value = true
-      const docRef = await addDoc(deductionCollectionRef, deduction)
-      console.log("Deduction added with ID:", docRef.id)
+      if (newDeduction.value.recurring) {
+        const createdSchedule = await useCreateSchedule("deductions", deduction, userId, newSchedule, scheduleCollectionRef)
+        useCreateRecurringItems(createdSchedule).catch((error) => console.error("Recurring failed for new schedule:", error))
+      } else {
+        const docRef = await addDoc(deductionCollectionRef, deduction)
+        console.log("Deduction added with ID:", docRef.id)
+      }
       setDeductionClosed()
     }
   }
 
   const handleDeleteDeduction = async (deduction) => {
     isLoadingButton.value = true
+    const scheduleRef = deduction.scheduleId ? doc(scheduleCollectionRef, deduction.scheduleId) : null
     await deleteDoc(doc(deductionCollectionRef, deduction.id))
+    if (scheduleRef) {
+      await updateDoc(scheduleRef, { itemIds: arrayRemove(deduction.id) })
+    }
     closeDeductionModal()
   }
 
@@ -420,11 +438,15 @@
 
     <DeductionForm
       :newDeduction="newDeduction"
+      :newSchedule="newSchedule"
       :deductionOpen="deductionOpen"
       :userCurrency="userCurrency"
       :invalidDeductionDescription="invalidDeductionDescription"
       :invalidDeductionAmount="invalidDeductionAmount"
       :invalidDeductionPercent="invalidDeductionPercent"
+      :invalidScheduleName="invalidScheduleName"
+      :invalidScheduleFrequency="invalidScheduleFrequency"
+      :invalidScheduleDay="invalidScheduleDay"
       :isLoadingButton="isLoadingButton"
       @setDeductionClosed="setDeductionClosed"
       @handleSubmitDeduction="handleSubmitDeduction"

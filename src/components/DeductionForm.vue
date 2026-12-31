@@ -1,15 +1,19 @@
 <script setup>
-  import { currencyOptions } from '../utils/constants'
+  import { currencyOptions, recurringFrequencies, weekDays, monthDays } from '../utils/constants'
   import { ReceiptPercentIcon } from "@heroicons/vue/24/outline"
 
 
   const props = defineProps({
     newDeduction: Object,
+    newSchedule: Object,
     deductionOpen: Boolean,
     userCurrency: String,
     invalidDeductionDescription: Boolean,
     invalidDeductionAmount: Boolean,
     invalidDeductionPercent: Boolean,
+    invalidScheduleName: Boolean,
+    invalidScheduleFrequency: Boolean,
+    invalidScheduleDay: Boolean,
     isLoadingButton: Boolean
   })
 
@@ -43,6 +47,30 @@
         </select>
         <input v-model="newDeduction.percent" placeholder="%" :aria-invalid="invalidDeductionPercent">
         <small>How much ma’aser do you want to remove for this deduction?</small>
+        <label>
+          <input type="checkbox" v-model="newDeduction.recurring">
+          Recurring
+        </label>
+        <input v-if="newDeduction.recurring" v-model="newSchedule.name" placeholder="Schedule name" :aria-invalid="invalidScheduleName">
+        <div class="grid">
+          <select v-if="newDeduction.recurring" v-model="newSchedule.frequency" :aria-invalid="invalidScheduleFrequency">
+            <option v-for="(frequency, index) in recurringFrequencies" :key="index" :value="frequency.name">{{ frequency.label }}</option>
+          </select>
+          <select v-if="newDeduction.recurring && newSchedule.frequency == 'week'" v-model="newSchedule.dayOfWeek" :aria-invalid="invalidScheduleDay">
+            <option v-for="(day, index) in weekDays" :value="index + 1">{{ day }}</option>
+          </select>
+          <select v-if="newDeduction.recurring && newSchedule.frequency == 'twoWeeks'" v-model="newSchedule.dayOfWeek" :aria-invalid="invalidScheduleDay">
+            <option v-for="(day, index) in weekDays" :value="index + 1">{{ day }}</option>
+          </select>
+          <select v-if="newDeduction.recurring && newSchedule.frequency == 'month'" v-model="newSchedule.dayOfMonth" :aria-invalid="invalidScheduleDay">
+            <option v-for="(day, index) in monthDays" :value="index + 1">{{ day }}</option>
+          </select>
+        </div>
+        <label v-if="newDeduction.recurring && newSchedule.frequency">
+          Repeat until
+          <input v-if="newDeduction.recurring && newSchedule.frequency" type="date" v-model="newSchedule.endDate">
+          <small>Leave blank to repeat forever</small>
+        </label>
       </form>
       <footer>
           <a role="button" href="#" class="secondary outline" @click.prevent="emitSetDeductionClosed">Cancel</a>
