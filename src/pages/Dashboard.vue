@@ -133,6 +133,7 @@
     newSchedule.value = { ...defaultSchedule }
     invalidIncomeDescription.value = null
     invalidIncomeAmount.value = null
+    invalidIncomePercent.value = null
     invalidScheduleName.value = null
     invalidScheduleFrequency.value = null
     invalidScheduleDay.value = null
@@ -148,7 +149,7 @@
     } else {
       amount = newIncome.value.amount
     }
-    newIncome.value = { 
+    const income = { 
       description: newIncome.value.description, 
       amount: amount,
       date: new Date(),
@@ -162,22 +163,16 @@
       scheduleId: null,
       uid: userId
     }
-    if (validateIncome()) {
+    if (validateIncome(income)) {
       isLoadingButton.value = true
       if (newIncome.value.recurring) {
-        const createdSchedule = await useCreateSchedule("income", newIncome, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        const createdSchedule = await useCreateSchedule("income", income, userId, newSchedule, scheduleCollectionRef)
         useCreateRecurringItems(createdSchedule).catch((error) => console.error("Recurring failed for new schedule:", error))
       } else {
-        const docRef = await addDoc(incomeCollectionRef, newIncome.value)
+        const docRef = await addDoc(incomeCollectionRef, income)
         console.log("Income added with ID:", docRef.id)
       }
       setIncomeClosed()
-      newIncome.value = { ...defaultIncome }
-      invalidIncomeDescription.value = null
-      invalidIncomeAmount.value = null
-      invalidIncomePercent.value = null
-    } else {
-      newIncome.value = { ...defaultIncome }
     }
   }
 
@@ -204,11 +199,11 @@
   const invalidIncomeAmount = ref()
   const invalidIncomePercent = ref()
 
-  const validateIncome = () => {
-    invalidIncomeDescription.value = newIncome.value.description === null || newIncome.value.description.trim() === ""
-    invalidIncomeAmount.value = newIncome.value.amount === null || typeof newIncome.value.amount !== "number"
+  const validateIncome = (income) => {
+    invalidIncomeDescription.value = income.description === null || income.description.trim() === ""
+    invalidIncomeAmount.value = income.amount === null || typeof income.amount !== "number"
     const regex = /^[^\d]/
-    invalidIncomePercent.value = newIncome.value.percent === null || regex.test(newIncome.value.percent)
+    invalidIncomePercent.value = income.percent === null || regex.test(income.percent)
     return !invalidIncomeDescription.value && !invalidIncomeAmount.value
   }
 
@@ -228,6 +223,7 @@
     newDeduction.value = { ...defaultDeduction }
     invalidDeductionDescription.value = null
     invalidDeductionAmount.value = null
+    invalidDeductionPercent.value = null
   }
 
 
@@ -238,7 +234,7 @@
     } else {
       amount = newDeduction.value.amount
     }
-    newDeduction.value = { 
+    const deduction = { 
       description: newDeduction.value.description, 
       amount: amount,
       date: new Date(),
@@ -249,17 +245,11 @@
       baseAmount: newDeduction.value.amount,
       uid: userId
     }
-    if (validateDeduction()) {
+    if (validateDeduction(deduction)) {
       isLoadingButton.value = true
-      const docRef = await addDoc(deductionCollectionRef, newDeduction.value)
+      const docRef = await addDoc(deductionCollectionRef, deduction)
       console.log("Deduction added with ID:", docRef.id)
       setDeductionClosed()
-      newDeduction.value = { ...defaultDeduction }
-      invalidDeductionDescription.value = null
-      invalidDeductionAmount.value = null
-      invalidDeductionPercent.value = null
-    } else {
-      newDeduction.value = { ...defaultDeduction }
     }
   }
 
@@ -282,11 +272,11 @@
   const invalidDeductionAmount = ref()
   const invalidDeductionPercent = ref()
 
-  const validateDeduction = () => {
-    invalidDeductionDescription.value = newDeduction.value.description === null || newDeduction.value.description.trim() === ""
-    invalidDeductionAmount.value = newDeduction.value.amount === null || typeof newDeduction.value.amount !== "number"
+  const validateDeduction = (deduction) => {
+    invalidDeductionDescription.value = deduction.description === null || deduction.description.trim() === ""
+    invalidDeductionAmount.value = deduction.amount === null || typeof deduction.amount !== "number"
     const regex = /^[^\d]/
-    invalidDeductionPercent.value = newDeduction.value.percent === null || regex.test(newDeduction.value.percent)
+    invalidDeductionPercent.value = deduction.percent === null || regex.test(deduction.percent)
     return !invalidDeductionDescription.value && !invalidDeductionAmount.value
   }
 
@@ -322,7 +312,7 @@
     } else {
       amount = newMaaser.value.amount
     }
-    newMaaser.value = { 
+    const maaser = { 
       description: newMaaser.value.description, 
       amount: amount,
       date: new Date(),
@@ -336,21 +326,16 @@
       scheduleId: null,
       uid: userId
     }
-    if (validateMaaser()) {
+    if (validateMaaser(maaser)) {
       isLoadingButton.value = true
       if (newMaaser.value.recurring) {
-        const createdSchedule = await useCreateSchedule("maaser", newMaaser, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        const createdSchedule = await useCreateSchedule("maaser", maaser, userId, newSchedule, scheduleCollectionRef)
         useCreateRecurringItems(createdSchedule).catch((error) => console.error("Recurring failed for new schedule:", error))
       } else {
-        const docRef = await addDoc(maaserCollectionRef, newMaaser.value)
+        const docRef = await addDoc(maaserCollectionRef, maaser)
         console.log("Ma’aser added with ID:", docRef.id)
       }
       setMaaserClosed()
-      newMaaser.value = { ...defaultMaaser }
-      invalidMaaserDescription.value = null
-      invalidMaaserAmount.value = null
-    } else {
-      newMaaser.value = { ...defaultMaaser }
     }
   }
 
@@ -376,9 +361,9 @@
   const invalidMaaserDescription = ref()
   const invalidMaaserAmount = ref()
   
-  const validateMaaser = () => {
-    invalidMaaserDescription.value = newMaaser.value.description === null || newMaaser.value.description.trim() === ""
-    invalidMaaserAmount.value = newMaaser.value.amount === null || typeof newMaaser.value.amount !== "number"
+  const validateMaaser = (maaser) => {
+    invalidMaaserDescription.value = maaser.description === null || maaser.description.trim() === ""
+    invalidMaaserAmount.value = maaser.amount === null || typeof maaser.amount !== "number"
     return !invalidMaaserDescription.value && !invalidMaaserAmount.value
   }
 
