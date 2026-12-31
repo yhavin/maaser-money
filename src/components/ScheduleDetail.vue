@@ -51,7 +51,7 @@ onUpdated(async () => {
         </tr>
         <tr>
           <th>Type</th>
-          <td>{{ selectedSchedule.type.charAt(0).toUpperCase() + selectedSchedule.type.slice(1) }}</td>
+          <td>{{ selectedSchedule.type === 'maaser' ? "Donation" : selectedSchedule.type.charAt(0).toUpperCase() + selectedSchedule.type.slice(1) }}</td>
         </tr>
         <tr>
           <th>Amount</th>
