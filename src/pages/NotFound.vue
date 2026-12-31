@@ -15,6 +15,10 @@ const goToLogin = () => {
 const goToSignUp = () => {
   router.push('/signup')
 }
+
+const goToGuide = () => {
+  router.push('/guide')
+}
 </script>
 
 <template>
@@ -27,6 +31,7 @@ const goToSignUp = () => {
             <span class="brand-name">Ma’aser Money</span>
           </div>
           <div class="nav-buttons grid">
+            <button @click="goToGuide" class="nav-btn tertiary">Guide</button>
             <button @click="goToLogin" class="nav-btn secondary">Log in</button>
             <button @click="goToSignUp" class="nav-btn primary">Sign up</button>
           </div>
@@ -85,6 +90,7 @@ const goToSignUp = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   height: 100%;
   min-height: 50px;
 }
@@ -94,6 +100,14 @@ const goToSignUp = () => {
   align-items: center;
   gap: 0.75rem;
   cursor: pointer;
+  /* If the brand name doesn't fit beside the logo, it wraps to a second
+     row, which the fixed height and overflow hide */
+  flex-wrap: wrap;
+  align-content: flex-start;
+  height: 40px;
+  overflow: hidden;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 .nav-logo {
@@ -105,11 +119,13 @@ const goToSignUp = () => {
   font-size: 1.25rem;
   font-weight: 200;
   color: var(--primary);
+  white-space: nowrap;
 }
 
 .nav-buttons {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: auto auto auto;
+  flex-shrink: 0;
   gap: 0.5rem;
   align-items: center;
   height: 70%;
@@ -126,7 +142,23 @@ const goToSignUp = () => {
   height: auto;
   display: flex;
   align-items: center;
+  justify-content: center;
   white-space: nowrap;
+}
+
+.nav-btn.tertiary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid transparent;
+}
+
+.nav-btn.tertiary:hover {
+  text-decoration: underline;
+}
+
+.nav-btn.tertiary:focus:not(:focus-visible) {
+  box-shadow: none;
+  outline: none;
 }
 
 .nav-btn.secondary {
@@ -373,6 +405,11 @@ const goToSignUp = () => {
   .nav-btn {
     padding: 0.4rem 0.8rem;
     font-size: 0.85rem;
+  }
+
+  .nav-btn.tertiary {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
   }
 }
 
