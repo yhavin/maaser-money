@@ -78,6 +78,15 @@ small {
   color: white;
 }
 
+dialog article {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
 /* Teal Light scheme (Default) */
 /* Can be forced with data-theme="light" */
 [data-theme="light"],

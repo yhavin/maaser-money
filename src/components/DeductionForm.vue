@@ -28,7 +28,7 @@
 <template>
   <dialog :open="deductionOpen">
     <article>
-      <header class="modal-header"><ReceiptPercentIcon class="modal-header-icon" />{{ newDeduction.description || "Deduction" }}</header>
+      <header class="modal-header wrap-anywhere"><ReceiptPercentIcon class="modal-header-icon" />{{ newDeduction.description || "Deduction" }}</header>
       <form>
         <input v-model="newDeduction.description" placeholder="Description" :aria-invalid="invalidDeductionDescription">
         <small>Deductions are things like business expenses that lower how much income you need to pay ma’aser on</small>

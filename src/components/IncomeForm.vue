@@ -35,7 +35,7 @@
 <template>
   <dialog :open="incomeOpen">
     <article>
-      <header class="modal-header"><BanknotesIcon class="modal-header-icon" />{{ newIncome.description || "Income" }}</header>
+      <header class="modal-header wrap-anywhere"><BanknotesIcon class="modal-header-icon" />{{ newIncome.description || "Income" }}</header>
       <form>
         <input v-model="newIncome.description" placeholder="Description" :aria-invalid="invalidIncomeDescription">
         <input v-model.number="newIncome.amount" placeholder="Amount" :aria-invalid="invalidIncomeAmount">

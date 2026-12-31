@@ -29,7 +29,7 @@
       <table>
         <tr>
           <th>Description</th>
-          <td>{{ selectedDeduction.description }}</td>
+          <td class="wrap-anywhere">{{ selectedDeduction.description }}</td>
         </tr>
         <tr>
           <th>Amount</th>

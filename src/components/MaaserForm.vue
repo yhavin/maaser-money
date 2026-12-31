@@ -33,7 +33,7 @@
 <template>
   <dialog :open="maaserOpen">
     <article>
-      <header class="modal-header"><HeartIcon class="modal-header-icon" />{{ newMaaser.description || "Donation" }}</header>
+      <header class="modal-header wrap-anywhere"><HeartIcon class="modal-header-icon" />{{ newMaaser.description || "Donation" }}</header>
       <form>
         <input v-model="newMaaser.description" placeholder="Description" :aria-invalid="invalidMaaserDescription">
         <input v-model.number="newMaaser.amount" placeholder="Amount" :aria-invalid="invalidMaaserAmount">
