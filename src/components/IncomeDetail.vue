@@ -41,7 +41,7 @@
         </tr>
         <tr>
           <th>Ma’aser percent</th>
-          <td>{{ ((selectedIncome.percent * 100).toFixed(0) + "%") }}</td>
+          <td>{{ selectedIncome.percent.toLocaleString(userLanguage, { style: "percent", maximumFractionDigits: 2 }) }}</td>
         </tr>
         <tr>
           <th>Ma’aser owing</th>

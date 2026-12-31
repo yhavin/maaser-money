@@ -1,11 +1,15 @@
 export const formatPercent = (number) => {
-  let value = null
-  if (number.endsWith("%")) {
-    value = parseFloat(number.replace("%", ""))
-  } else {
-    value = parseFloat(number)
+  let text = number.trim()
+
+  if (text.endsWith("%")) {
+    text = text.slice(0, -1)
   }
-  return value / 100
+
+  if (text.trim() === "") {
+    return NaN
+  }
+
+  return Number(text) / 100
 }
 
 export const convertCurrency = async (amount, baseCurrency, convertCurrency, date="latest") => {

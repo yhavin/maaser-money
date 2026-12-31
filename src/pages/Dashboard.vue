@@ -202,9 +202,8 @@
   const validateIncome = (income) => {
     invalidIncomeDescription.value = income.description === null || income.description.trim() === ""
     invalidIncomeAmount.value = income.amount === null || typeof income.amount !== "number"
-    const regex = /^[^\d]/
-    invalidIncomePercent.value = income.percent === null || regex.test(income.percent)
-    return !invalidIncomeDescription.value && !invalidIncomeAmount.value
+    invalidIncomePercent.value = !Number.isFinite(income.percent) || income.percent < 0
+    return !invalidIncomeDescription.value && !invalidIncomeAmount.value && !invalidIncomePercent.value
   }
 
   // Deductions
@@ -275,9 +274,8 @@
   const validateDeduction = (deduction) => {
     invalidDeductionDescription.value = deduction.description === null || deduction.description.trim() === ""
     invalidDeductionAmount.value = deduction.amount === null || typeof deduction.amount !== "number"
-    const regex = /^[^\d]/
-    invalidDeductionPercent.value = deduction.percent === null || regex.test(deduction.percent)
-    return !invalidDeductionDescription.value && !invalidDeductionAmount.value
+    invalidDeductionPercent.value = !Number.isFinite(deduction.percent) || deduction.percent < 0
+    return !invalidDeductionDescription.value && !invalidDeductionAmount.value && !invalidDeductionPercent.value
   }
 
   // Ma’aser
