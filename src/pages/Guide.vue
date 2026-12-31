@@ -22,21 +22,34 @@
         <div class="toc">
           <h2>Contents</h2>
           <ul>
+            <li><a href="#website-and-app">Website and app</a></li>
             <li><a href="#create-an-account">Create an account</a></li>
             <li><a href="#layout">Layout</a></li>
+            <li><a href="#add-transactions">Add transactions</a></li>
+            <li><a href="#maaser-balance">Ma’aser balance</a></li>
+            <li><a href=#transactions-table>Transactions table</a></li>
+            <li><a href=#schedules-table>Schedules table</a></li>
+            <li><a href="#support">Support</a></li>
           </ul>
         </div>
+
+        <p>Ma’aser Money is developed and maintained by me, Yakir Havin, with the mission to create simple ma’aser tracking. An email link is available at the bottom of this page.</p>
+
+        <section id="website-and-app">
+          <h2>Website and app</h2>
+          <p>Ma’aser Money is a web application that you can use on your desktop, tablet, and mobile device. It does not have a native iOS or Android application, but if you add the website as an icon on your mobile device's home screen, it will function as its own app (meaning it won't open as a tab in Safari/Chrome). This is how I use it on my iPhone and 99.9% of the time, I forget that it's not a native app.</p>
+        </section>
 
         <section id="create-an-account">
           <h2>Create an account</h2>
           <p>A Ma’aser Money account requires an email address, a password, and a choice of currency.</p>
           <h4>Currency</h4>
-          <p>The currency you choose is the base currency in which transactions will be displayed. You are able to enter income, deductions, and donations in multiple currencies, and these will be automatically converted to your chosen base currency. This way, your ma’aser balance is always shown in one number.</p>
+          <p>The currency you choose is the base currency in which transactions will be displayed. You are able to enter income, deductions, and donations in multiple currencies, and these will be automatically converted to your chosen base currency. This way, your ma’aser balance is always shown in one number. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
         </section>
 
         <section id="layout">
           <h2>Layout</h2>
-          <p>Once you have logged in, you will be taken to the <b>Dashboard</b>, which is where everything in the app happens. By default, the Dashboard has two sections, <b>Balance</b> and <b>Transactions</b>. The Balance section shows you your ma’aser balance, and the Transactions section lets you explore all your income, deduction, and donation transactions. If you have any recurring transactions, you will see a third section called <b>Schedules</b>, which lists the recurring schedules you have set up.</p>
+          <p>Once you have logged in, you will be taken to the <b>Dashboard</b>, which is where everything in the app happens. By default, the Dashboard has two sections, <b>Balance</b> and <b>Transactions</b>. The Balance section shows you your ma’aser balance, and the Transactions section lets you explore all your income, deductions, and donations. If you have any recurring transactions, you will see a third section called <b>Schedules</b>, which lists the recurring schedules you have set up.</p>
         </section>
 
         <section id="add-transactions">
@@ -44,9 +57,47 @@
           <p>Use the plus button in the top right corner of the app to add a transaction. Choose either income, deduction, or donation.</p>
           <h4>Add income</h4>
           <p>Every income needs a description and an amount. If the income is in a different currency, tick the <b>Convert currency</b> checkbox and choose from the available currencies. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
-          <p>Next, choose the percentage of this income that you want to add to your ma’aser balance. By default, this is 10%, but some people prefer to give higher amounts, such as chomesh (20%).</p>
+          <p>Next, choose the percentage of this income that you want to add to your ma’aser balance. By default, this is 10%, but some people prefer to give higher amounts, such as chomesh (20%). You can also enter percentages like 12.5% or 15.75% if you like.</p>
+          <p>If you're done, press Save to add the income. You will now see your Balance section updated and you can find the income in the income section of the Transactions table.</p>
           <h6>Recurring income</h6>
-          <p>If you would like this income to be added on a recurring basis (e.g., your salary), tick the <b>Recurring</b> checkbox. Then enter a name for the recurring schedule and choose the frequency, either every day, every week, every two weeks, or every month. If you choose every week or every two weeks, you will need to select a day of the week. If you choose every month, you will need to select a day of the month.</p> 
+          <p>If you would like this income to be automatically added on a recurring basis (e.g., your salary), tick the <b>Recurring</b> checkbox. Then enter a name for the recurring schedule (this can be the same as the income description) and choose the frequency, either every day, every week, every two weeks, or every month. If you choose every week or every two weeks, you will need to select a day of the week. If you choose every month, you will need to select a day of the month. Finally, choose a date for the schedule to repeat until, or leave it blank to repeat forever.</p> 
+          <p><i>Remember that every two weeks is not the same as bi-monthly. Every two weeks happens 26 times per year and bi-monthly happens 24 times per year. (If you need a bi-monthly option, please send an email using the link at the bottom of this page.)</i></p>
+          <h4>Add deductions</h4>
+          <p>Deductions are things like business expenses that lower how much income you need to pay ma’aser on.</p>
+          <p>Every deduction needs a description and an amount. If the deduction is in a different currency, tick the <b>Convert currency</b> checkbox and choose from the available currencies. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
+          <p>Next, choose the percentage of how much ma’aser should be removed. For example, if the deduction is $1,000 and you choose 10%, then $100 will be removed from the ma’aser balance. This is the same thing as choosing the income percentage, just in reverse, because deductions lower how much income you need to pay ma’aser on.</p>
+          <p>At this time, there is no support for recurring deductions.</p>
+          <h4>Add donations</h4>
+          <p>Every donation needs a description and amount. If the donation is in a different currency, tick the <b>Convert currency</b> checkbox and choose from the available currencies. (If your desired currency is not displayed, please send an email using the link at the bottom of this page.)</p>
+          <p>You can also tick if the donation is tax deductible. This is useful if you want to export your transactions and calculate your tax deductible donations.</p>
+          <p>For donations, you don't choose a percentage, as the amount of the donation directly lowers your ma’aser balance (obviously).</p>
+          <h6>Recurring donations</h6>
+          <p>If you would like this donation to be automatically added on a recurring basis (e.g., a monthly donation), tick the <b>Recurring</b> checkbox. Then enter a name for the recurring schedule (this can be the same as the donation description) and choose the frequency, either every day, every week, every two weeks, or every month. If you choose every week or every two weeks, you will need to select a day of the week. If you choose every month, you will need to select a day of the month. Finally, choose a date for the schedule to repeat until, or leave it blank to repeat forever.</p> 
+        </section>
+
+        <section id="maaser-balance">
+          <h2>Ma’aser balance</h2>
+          <p>The <b>Balance</b> section on the Dashboard is where you see how much ma’aser you owe. It shows the total income, deductions, and donations entered into the app, followed by an amount of ma’aser due.</p>
+          <p>Many people think of ma’aser in an annual context, but in reality, your ma’aser is just a constant balance that you owe. That's why it is always calculated on your total historical income, deductions, and donations. If you choose to clear out your ma’aser balance at the end of the year, that's up to you.</p>
+          <p>If you have given more donations than your income warranted, your ma’aser balance will show as negative, and when you next earn income it will go back up.</p>
+        </section>
+
+        <section id="transactions-table">
+          <h2>Transactions table</h2>
+          <p>Next is the <b>Transactions</b> table, where you can browse all your income, deductions, and donations. You can search each list by description, and clicking on an individual item will show a detailed popup, where you can also delete the item. Editing items isn't supported at this time; please delete and re-create.</p>
+          <p>In each of the income, deductions, and donation lists, there is an <b>Export</b> button, which downloads a CSV file. This is useful for making your own calculations, such as summing things up per year or adding up tax deductible donations. Ma’aser Money's philosophy is to keep things simple, so many of these kinds of calculations are left up to you and your Excel skills.</p>
+        </section>
+
+        <section id="schedules-table">
+          <h2>Schedules table</h2>
+          <p>The <b>Schedules</b> table will appear once you have entered your first recurring item. It displays a list of your schedules and you can click on any for a detailed popup, where you can also delete the schedule. Deleting a schedule does not delete its items. Editing schedules isn't supported at this time; please delete and re-create.</p>
+          <p>The amount column of each schedule displays the item's actual currency, not your base currency. This is because the currency conversion will occur when the recurring item gets created in the future. The schedule's detailed popup shows an estimate of the conversion into your base currency as of today.</p>
+        </section>
+
+        <section id="support">
+          <h2>Support</h2>
+          <p>Please send an email using the link at the bottom of this page for bug reports, questions, and feature requests. I'm usually pretty responsive (24-48 hours) during the week.</p>
+          <p>If you'd like to contribute towards the running costs of Ma’aser Money, I would greatly appreciate it! You can do so using the link at the bottom of the page.</p>
         </section>
 
       </div>
@@ -221,7 +272,7 @@ const goToGuide = () => {
 }
 
 .guide .container {
-  max-width: 760px;
+  max-width: 850px;
 }
 
 .guide h1 {
