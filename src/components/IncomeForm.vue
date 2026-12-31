@@ -14,6 +14,9 @@
     invalidIncomeDescription: Boolean,
     invalidIncomeAmount: Boolean,
     invalidIncomePercent: Boolean,
+    invalidScheduleName: Boolean,
+    invalidScheduleFrequency: Boolean,
+    invalidScheduleDay: Boolean,
     isLoadingButton: Boolean
   })
 
@@ -50,18 +53,18 @@
           <input type="checkbox" v-model="newIncome.recurring">
           Recurring
         </label>
-        <input v-if="newIncome.recurring" v-model="newSchedule.name" placeholder="Schedule name">
+        <input v-if="newIncome.recurring" v-model="newSchedule.name" placeholder="Schedule name" :aria-invalid="invalidScheduleName">
         <div class="grid">
-          <select v-if="newIncome.recurring" v-model="newSchedule.frequency">
+          <select v-if="newIncome.recurring" v-model="newSchedule.frequency" :aria-invalid="invalidScheduleFrequency">
             <option v-for="(frequency, index) in recurringFrequencies" :key="index" :value="frequency.name">{{ frequency.label }}</option>
           </select>
-          <select v-if="newIncome.recurring && newSchedule.frequency == 'week'" v-model="newSchedule.dayOfWeek">
+          <select v-if="newIncome.recurring && newSchedule.frequency == 'week'" v-model="newSchedule.dayOfWeek" :aria-invalid="invalidScheduleDay">
             <option v-for="(day, index) in weekDays" :value="index + 1">{{ day }}</option>
           </select>
-          <select v-if="newIncome.recurring && newSchedule.frequency == 'twoWeeks'" v-model="newSchedule.dayOfWeek">
+          <select v-if="newIncome.recurring && newSchedule.frequency == 'twoWeeks'" v-model="newSchedule.dayOfWeek" :aria-invalid="invalidScheduleDay">
             <option v-for="(day, index) in weekDays" :value="index + 1">{{ day }}</option>
           </select>
-          <select v-if="newIncome.recurring && newSchedule.frequency == 'month'" v-model="newSchedule.dayOfMonth">
+          <select v-if="newIncome.recurring && newSchedule.frequency == 'month'" v-model="newSchedule.dayOfMonth" :aria-invalid="invalidScheduleDay">
             <option v-for="(day, index) in monthDays" :value="index + 1">{{ day }}</option>
           </select>
         </div>

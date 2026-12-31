@@ -25,32 +25,93 @@ export const convertCurrency = async (amount, baseCurrency, convertCurrency, dat
   }
 }
 
-export const calculateElapsedWeeks = (startDateMs, endDateMs) => {
-  const weekMs = 7 * 24 * 60 * 60 * 1000
-  const elapsedMs = endDateMs - startDateMs
-  const elapsedWeeks = Math.floor(elapsedMs / weekMs)
+export const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
 
-  return [weekMs, elapsedWeeks]
+export const parseDateInput = (value) => {
+  if (!value) return null
+  const [year, month, day] = value.split("-").map(Number)
+  return new Date(year, month - 1, day)
 }
 
-export const calculateElapsedTwoWeeks = (startDateMs, endDateMs) => {
-  const twoWeeksMs = 2* 7 * 24 * 60 * 60 * 1000
-  const elapsedMs = endDateMs - startDateMs
-  const elapsedWeeks = Math.floor(elapsedMs / twoWeeksMs)
-
-  return [twoWeeksMs, elapsedWeeks]
+const toLocalDay = (value) => {
+  if (!value) return null
+  const date = typeof value.toDate === "function" ? value.toDate() : new Date(value)
+  const day = startOfDay(date)
+  if (date.getHours() >= 12) day.setDate(day.getDate() + 1)
+  return day
 }
 
-export const calculateElapsedMonths = (startDateMs, endDateMs) => {
-  const startDate = new Date(startDateMs)
-  const endDate = new Date(endDateMs)
-  let elapsedMonths = (endDate.getFullYear() - startDate.getFullYear()) * 12
-  elapsedMonths -= startDate.getMonth()
-  elapsedMonths += endDate.getMonth()
+const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
 
-  if (endDate.getDate() < startDate.getDate()) {
-    elapsedMonths--
+const getWeekdayOnOrAfter = (from, weekday) => addDays(from, (weekday - from.getDay() + 7) % 7)
+
+const monthlyDate = (year, month, dayOfMonth) => {
+  const lastDayOfMonth = new Date(year, month + 1, 0).getDate()
+  return new Date(year, month, Math.min(dayOfMonth, lastDayOfMonth))
+}
+
+const getWeekday = (schedule, startDay) => schedule.dayOfWeek ? schedule.dayOfWeek - 1 : startDay.getDay()
+const getDayOfMonth = (schedule, startDay) => schedule.dayOfMonth || startDay.getDate()
+
+const firstOccurrence = (schedule, startDay) => {
+  switch (schedule.frequency) {
+    case "day":
+      return startDay
+    case "week":
+    case "twoWeeks":
+      return getWeekdayOnOrAfter(startDay, getWeekday(schedule, startDay))
+    case "month": {
+      const dom = getDayOfMonth(schedule, startDay)
+      const thisMonth = monthlyDate(startDay.getFullYear(), startDay.getMonth(), dom)
+      return thisMonth >= startDay ? thisMonth : monthlyDate(startDay.getFullYear(), startDay.getMonth() + 1, dom)
+    }
+    default:
+      return null
+  }
+}
+
+const nextOccurrence = (schedule, previousDay, startDay) => {
+  switch (schedule.frequency) {
+    case "day":
+      return addDays(previousDay, 1)
+    case "week":
+      return getWeekdayOnOrAfter(addDays(previousDay, 1), getWeekday(schedule, startDay))
+    case "twoWeeks":
+      return getWeekdayOnOrAfter(addDays(previousDay, 8), getWeekday(schedule, startDay))
+    case "month": {
+      const dom = getDayOfMonth(schedule, startDay)
+      const thisMonth = monthlyDate(previousDay.getFullYear(), previousDay.getMonth(), dom)
+      return thisMonth > previousDay ? thisMonth : monthlyDate(previousDay.getFullYear(), previousDay.getMonth() + 1, dom)
+    }
+    default:
+      return null
+  }
+}
+
+export const getDueDates = (schedule, now = new Date()) => {
+  const startDay = toLocalDay(schedule.startDate)
+  const endDay = toLocalDay(schedule.endDate)
+  const today = startOfDay(now)
+
+  const cutoffDay = endDay && endDay < today ? endDay : today
+
+  const lastRepeatedDay = toLocalDay(schedule.lastRepeatedDate)
+
+  const isNewSchedule = !lastRepeatedDay || (!schedule.itemIds?.length && lastRepeatedDay.getTime() === startDay.getTime())
+
+  const dueDates = []
+
+  let day = isNewSchedule ? firstOccurrence(schedule, startDay) : nextOccurrence(schedule, lastRepeatedDay, startDay)
+
+  while (day && day <= cutoffDay) {
+    dueDates.push(day)
+    day = nextOccurrence(schedule, day, startDay)
   }
 
-  return elapsedMonths
+  return dueDates
+}
+
+export const isScheduleFinished = (schedule, now = new Date()) => {
+  const endDay = toLocalDay(schedule.endDate)
+  return endDay !== null && startOfDay(now) >= endDay
 }

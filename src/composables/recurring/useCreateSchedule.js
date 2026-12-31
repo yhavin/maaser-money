@@ -1,16 +1,17 @@
 import { collection, addDoc, getDocs, query, where, orderBy, doc, deleteDoc, updateDoc, arrayUnion } from "firebase/firestore"
+import { startOfDay, parseDateInput } from "../../utils/functions.js"
 
 
 export const useCreateSchedule = async (collectionName, prototype, userId, defaultSchedule, newSchedule, scheduleCollectionRef) => {
   newSchedule.value = {
     type: collectionName,
     name: newSchedule.value.name,
-    startDate: prototype.value.date,
-    endDate: newSchedule.value.endDate ? new Date(`${newSchedule.value.endDate}, 00:00:00`) : null,
+    startDate: startOfDay(prototype.value.date),
+    endDate: parseDateInput(newSchedule.value.endDate),
     frequency: newSchedule.value.frequency, 
     dayOfMonth: newSchedule.value.dayOfMonth || null,
     dayOfWeek: newSchedule.value.dayOfWeek || null,
-    lastRepeatedDate: new Date(prototype.value.date.setHours(0, 0, 0, 0)),
+    lastRepeatedDate: null,
     prototype: prototype.value,
     itemIds: [],
     active: true,

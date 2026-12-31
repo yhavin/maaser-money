@@ -7,6 +7,7 @@
   import { formatPercent, convertCurrency } from "../utils/functions.js"
   import { useCreateSchedule } from "../composables/recurring/useCreateSchedule.js"
   import { useRunRecurring } from "../composables/recurring/useRunRecurring.js"
+  import { useCreateRecurringItems } from "../composables/recurring/useCreateRecurringItems.js"
   import { useTransactionsStore } from "../stores/transactions.js"
   import IncomeForm from "../components/IncomeForm.vue"
   import DeductionForm from "../components/DeductionForm.vue"
@@ -31,13 +32,12 @@
 
   onMounted(async () => {
     fetchUserInfo()
-    // Only gets first new recurring item until refresh
-    await useRunRecurring(userId, scheduleCollectionRef)
     store.setupListeners(userId)
     isIOS.value = /iPad|iPhone|iPod/.test(navigator.userAgent)
     isSafari.value = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
     const mediaQuery = window.matchMedia('(display-mode: standalone)')
     isPWAInstalled.value = mediaQuery.matches
+    await useRunRecurring(userId, scheduleCollectionRef)
   })
   
   const logout = async () => {
@@ -89,6 +89,17 @@
   // Recurring
   const defaultSchedule = ({ endDate: null, frequency: null })
   const newSchedule = ref({ endDate: null, frequency: null })
+  const invalidScheduleName = ref()
+  const invalidScheduleFrequency = ref()
+  const invalidScheduleDay = ref()
+
+  const validateSchedule = () => {
+    invalidScheduleName.value = !newSchedule.value.name || newSchedule.value.name.trim() === ""
+    invalidScheduleFrequency.value = !newSchedule.value.frequency
+    invalidScheduleDay.value = (["week", "twoWeeks"].includes(newSchedule.value.frequency) && !newSchedule.value.dayOfWeek) ||
+      (newSchedule.value.frequency === "month" && !newSchedule.value.dayOfMonth)
+    return !invalidScheduleName.value && !invalidScheduleFrequency.value && !invalidScheduleDay.value
+  }
 
   const handleDeleteSchedule = async (schedule) => {
     isLoadingButton.value = true
@@ -122,10 +133,15 @@
     newSchedule.value = { ...defaultSchedule }
     invalidIncomeDescription.value = null
     invalidIncomeAmount.value = null
+    invalidScheduleName.value = null
+    invalidScheduleFrequency.value = null
+    invalidScheduleDay.value = null
   }
 
 
   const handleSubmitIncome = async () => {
+    if (newIncome.value.recurring && !validateSchedule()) return
+
     let amount
     if (newIncome.value.conversion) {
       amount = await convertCurrency(newIncome.value.amount, newIncome.value.baseCurrency, userCurrency.value)
@@ -149,7 +165,8 @@
     if (validateIncome()) {
       isLoadingButton.value = true
       if (newIncome.value.recurring) {
-        await useCreateSchedule("income", newIncome, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        const createdSchedule = await useCreateSchedule("income", newIncome, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        useCreateRecurringItems(createdSchedule).catch((error) => console.error("Recurring failed for new schedule:", error))
       } else {
         const docRef = await addDoc(incomeCollectionRef, newIncome.value)
         console.log("Income added with ID:", docRef.id)
@@ -288,11 +305,17 @@
   const setMaaserClosed = () => {
     maaserOpen.value = false
     newMaaser.value = { ...defaultMaaser }
+    newSchedule.value = { ...defaultSchedule }
     invalidMaaserDescription.value = null
     invalidMaaserAmount.value = null
+    invalidScheduleName.value = null
+    invalidScheduleFrequency.value = null
+    invalidScheduleDay.value = null
   }
 
   const handleSubmitMaaser = async () => {
+    if (newMaaser.value.recurring && !validateSchedule()) return
+
     let amount
     if (newMaaser.value.conversion) {
       amount = await convertCurrency(newMaaser.value.amount, newMaaser.value.baseCurrency, userCurrency.value)
@@ -316,7 +339,8 @@
     if (validateMaaser()) {
       isLoadingButton.value = true
       if (newMaaser.value.recurring) {
-        await useCreateSchedule("maaser", newMaaser, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        const createdSchedule = await useCreateSchedule("maaser", newMaaser, userId, defaultSchedule, newSchedule, scheduleCollectionRef)
+        useCreateRecurringItems(createdSchedule).catch((error) => console.error("Recurring failed for new schedule:", error))
       } else {
         const docRef = await addDoc(maaserCollectionRef, newMaaser.value)
         console.log("Ma’aser added with ID:", docRef.id)
@@ -403,6 +427,9 @@
       :invalidIncomeDescription="invalidIncomeDescription"
       :invalidIncomeAmount="invalidIncomeAmount"
       :invalidIncomePercent="invalidIncomePercent"
+      :invalidScheduleName="invalidScheduleName"
+      :invalidScheduleFrequency="invalidScheduleFrequency"
+      :invalidScheduleDay="invalidScheduleDay"
       :isLoadingButton="isLoadingButton"
       @setIncomeClosed="setIncomeClosed"
       @handleSubmitIncome="handleSubmitIncome"
@@ -427,6 +454,9 @@
       :userCurrency="userCurrency"
       :invalidMaaserDescription="invalidMaaserDescription"
       :invalidMaaserAmount="invalidMaaserAmount"
+      :invalidScheduleName="invalidScheduleName"
+      :invalidScheduleFrequency="invalidScheduleFrequency"
+      :invalidScheduleDay="invalidScheduleDay"
       :isLoadingButton="isLoadingButton"
       @setMaaserClosed="setMaaserClosed"
       @handleSubmitMaaser="handleSubmitMaaser"

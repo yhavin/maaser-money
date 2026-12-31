@@ -100,11 +100,22 @@ The app uses several Firestore collections:
 
 ### Recurring Transactions System
 
-The recurring system is implemented via composables in `src/composables/recurring/`:
-- `useCreateSchedule.js` - Creates new recurring schedules
-- `useRunRecurring.js` - Processes due recurring items
-- `useRecurringDay.js`, `useRecurringWeek.js`, `useRecurringMonth.js` - Frequency-specific logic
-- `useCreateRecurringItems.js` - Generates individual transactions from schedules
+Recurring logic runs client-side only: when the Dashboard mounts, and right after a schedule is created. There are no cloud functions.
+
+- `src/composables/recurring/useCreateSchedule.js` - Saves a new schedule (`startDate` = local midnight of creation day, `lastRepeatedDate: null`)
+- `src/composables/recurring/useRunRecurring.js` - Fetches active schedules and processes each one; an in-memory flag stops overlapping runs in the same tab
+- `src/composables/recurring/useCreateRecurringItems.js` - Creates all due items for one schedule (any frequency) in a single `writeBatch`, together with the schedule's `lastRepeatedDate`, `itemIds` and `active` update
+- `src/utils/functions.js` - Pure date logic: `getDueDates(schedule, now)` and `isScheduleFinished(schedule, now)`
+
+Rules the date logic follows:
+- All recurring dates are local calendar days at 00:00. Step by day/month numbers, never by adding milliseconds (DST would shift days)
+- First item: first matching day on or after `startDate`, inclusive (a schedule created on a matching day gets that day's item immediately)
+- Weekly/fortnightly snap to the chosen weekday; fortnightly starts on the first match on or after creation
+- Monthly days that don't exist in a month clamp to its last day (31st → Feb 28/29, Apr 30)
+- `endDate` is inclusive; the schedule is set `active: false` once the end date is reached and every due item exists
+- `lastRepeatedDate` is the date of the last created item, or `null` before the first. Stored dates are read by rounding to the nearest midnight, which handles older DST-drifted values
+- `dayOfWeek` is stored 1–7 (Sunday = 1) and `dayOfMonth` 1–31; the date functions use JavaScript's 0–6 weekdays internally
+- A failed currency conversion stops that schedule at the failed date; it's retried on the next app open
 
 ### Currency and Localization
 
